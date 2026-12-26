@@ -1,0 +1,49 @@
+PROJECT AACDS - PART 1
+======================
+
+Goal
+Read a simulated login log, flag 3 failed attempts from one source IP
+within 5 minutes, and save an incident record with the original log.
+
+Run on your Mac
+1. Unzip this folder and open AACDS-Part-1 in VS Code.
+2. In VS Code, choose Terminal > New Terminal.
+3. Type: python3 aacds_part1.py
+4. Open incidents/ to read the JSON record.
+5. Open evidence/ to see the copied CSV log.
+
+Expected first run
+- A sample log appears in data/sample_logins.csv.
+- Seven login events are read.
+- One alert appears for 198.51.100.23.
+- One JSON incident and one matching CSV evidence file are saved.
+
+Your first exercise
+Open data/sample_logins.csv. Change the last two failure rows for
+198.51.100.23 to success. Save and run the program again. This time it
+should report zero sources to review. Restore those rows to failure and
+run again. If an incident already covers the same IP, alert time, rule,
+and exact input log, the program prints ALREADY RECORDED and reuses it.
+Changing the input log creates a new incident and evidence file.
+
+What the files mean
+- aacds_part1.py: the detector and incident writer.
+- data/sample_logins.csv: fictional login activity; safe to edit.
+- incidents/*.json: dated alert details for human review.
+- evidence/*.csv: preserved copy of the entire CSV used for that alert.
+- evidence.sha256 in each record: fingerprint of the saved source log.
+
+The detection rule in each new incident reflects the THRESHOLD and WINDOW
+settings used for that run. Existing incident files are historical snapshots;
+editing the program does not change records from earlier runs.
+
+Scope
+The sample IPs are documentation ranges. No network traffic, password
+attempts, blocking, AI learning, or virtual machines are involved.
+This is a first detector, not a verified forensic chain of custody.
+Do not put real usernames, IP addresses, or sensitive logs in a public repo.
+
+Next step
+Add a second simulated source IP with three failures, compare the two
+incident records, and rerun the unchanged log to confirm no duplicate
+incident or evidence files appear.
